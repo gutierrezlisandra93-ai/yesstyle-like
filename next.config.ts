@@ -1,41 +1,18 @@
 // next.config.ts
-import type { NextConfig } from 'next';
-import nextPWA from 'next-pwa';
+import type { NextConfig } from 'next'
+import nextPWA from 'next-pwa'
 
-const isProd = process.env.NODE_ENV === 'production';
+const isProd = process.env.NODE_ENV === 'production'
 
 const withPWA = nextPWA({
   dest: 'public',
-  disable: !isProd, // activo en producción; apagado en desarrollo
-});
+  disable: !isProd, // activo en producción; desactivado en desarrollo
+})
 
 const nextConfig: NextConfig = {
-  experimental: { appDir: true },
-};
+  reactStrictMode: true,
+  swcMinify: true,
+}
 
-export default withPWA(nextConfig);// next.config.ts
-import type { NextConfig } from 'next';
-import nextPWA from 'next-pwa';
-
-const withPWA = nextPWA({
-  dest: 'public',
-  disable: process.env.NODE_ENV !== 'production', // activo sólo en producción
-});
-
-const nextConfig: NextConfig = {};
-
-export default withPWA(nextConfig);
-// next.config.ts
-import type { NextConfig } from 'next';
-import nextPWA from 'next-pwa';
-
-const withPWA = nextPWA({
-  dest: 'public',
-  disable: process.env.NODE_ENV !== 'production', // activo solo en producción
-});
-
-const nextConfig: NextConfig = {};
-
-export default withPWA(nextConfig);
-
+export default withPWA(nextConfig)
 
